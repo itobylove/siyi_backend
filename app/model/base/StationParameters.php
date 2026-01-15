@@ -3,6 +3,7 @@
 namespace app\model\base;
 
 use support\Db;
+use app\service\Cache;
 
 class StationParameters extends BaseModel {
 	const TABLE_NAME = 'siyi_station_parameters';
@@ -52,6 +53,19 @@ class StationParameters extends BaseModel {
 			}
 			return true;
 		});
+	}
+	
+	/**
+	 * 获取工段的参数
+	 *
+	 * @param int $station_id
+	 * @param int $cacheTime
+	 * @return array
+	 */
+	static function getStationParameters(int $station_id, int $cacheTime = 60): array {
+		$sql = "SELECT sp.station_id,s.* FROM " . self::TABLE_NAME . " as  sp left join " . Parameters::TABLE_NAME . " as s on  s.id = sp.parameter_id ";
+		$allList = Cache::select($sql, cacheTime: $cacheTime);
+		return array_filter($allList, fn($v) => $v['station_id'] == $station_id && !empty($v['status']));
 	}
 	
 	

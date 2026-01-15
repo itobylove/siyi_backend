@@ -89,6 +89,23 @@ class Process extends BaseModel
 		self::getSelectOptions(null,-1);
 	}
 	
+	/**
+	 * 获取本地工艺
+	 *
+	 * @param int         $erpId
+	 * @param string|null $field
+	 * @param bool        $autoCreate
+	 * @return array|string|int|null
+	 */
+	static function getLocalProcess(int $erpId, string $field = null, bool $autoCreate = true): array|string|int|null {
+		$allData = Cache::table(self::TABLE_NAME, [], 'erp_process_id'); // 参数映射
+		$localData = $allData[$erpId] ?? [];
+		if(empty($localData) && $autoCreate) {
+			$localData = self::importFromErp($erpId)?->getAttributes();
+		}
+		return is_null($field) ? $localData : ($localData[$field] ?? null);
+	}
+	
 	
 	
 }

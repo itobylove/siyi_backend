@@ -13,22 +13,9 @@ declare(strict_types=1);
  * @license   http://www.opensource.org/licenses/mit-license.php MIT License
  */
 return [
-//    'default' => [
-//        'password' => 'redis@100.50',
-//        'host' => '10.10.100.50',
-//        'port' => 6379,
-//        'database' => 0,
-//        'pool' => [
-//            'max_connections' => 5,
-//            'min_connections' => 1,
-//            'wait_timeout' => 3,
-//            'idle_timeout' => 60,
-//            'heartbeat_interval' => 50,
-//        ],
-//    ]
     'default' => [
-        'password' => '',
-        'host' => '127.0.0.1',
+        'password' => 'redis@100.50',
+        'host' => '10.10.100.50',
         'port' => 6379,
         'database' => 0,
         'pool' => [

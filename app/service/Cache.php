@@ -84,7 +84,7 @@ class Cache extends \support\Cache
     static function table(string $table, array $fields = [], ?string $keyBy = 'id', int $cacheTime = self::TIME, string $db = '', ?callable $where = null): array
     {
         $db = $db === '' ? config('database.default') : $db;
-        $query = Db::connection()->table($table);
+        $query = Db::connection($db)->table($table);
         if (is_callable($where)) {
             $query->tap($where);
         }

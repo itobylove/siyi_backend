@@ -65,13 +65,23 @@ class Steps extends BaseModel
 		}
 		return $find;
 	}
+
 	
 	/**
-	 * 清除缓存
-	 * @return void
+	 * 获取本地工序
+	 *
+	 * @param int         $erpId
+	 * @param string|null $field
+	 * @param bool        $autoCreate
+	 * @return array|string|int|null
 	 */
-	public static function clearCache(): void {
-		self::getSelectOptions(null,-1);
+	static function getLocalStep(int $erpId, string $field = null, bool $autoCreate = true): array|string|int|null {
+		$allData = Cache::table(self::TABLE_NAME, [], 'erp_step_id'); // 参数映射
+		$localData = $allData[$erpId] ?? [];
+		if(empty($localData) && $autoCreate) {
+			$localData = self::importFromErp($erpId)?->getAttributes();
+		}
+		return is_null($field) ? $localData : ($localData[$field] ?? null);
 	}
 	
 }

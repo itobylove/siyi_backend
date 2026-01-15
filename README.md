@@ -173,20 +173,24 @@
 ```
 
 ```bash
+# git 提交流程
+
 # 1. 建分支并提交
 git switch -c test                 # 从 master 创建并切换到 test
 git add README.md
 git commit -m "test"
 git push -u origin test            # 推送并绑定 upstream（origin/test）
 
-# 2. 如 master 有更新，同步一次（仅在需要时，不要执行 `git pull`）
-git stash   把当前已经修改的代码暂存起来
-git fetch origin --prune           # 获取远程最新状态并清理失效分支
-git rebase origin/master           # 将 test 的提交重放到最新 master 之后
-git stash pop                      # 合并且解决冲突
+# 2. 更新代码
+git switch test                        # 切到 test 分支
+git stash                              # 暂存未提交修改，避免被 rebase 打断
+git fetch origin --prune               # 获取远端最新状态并清理失效分支
+git rebase origin/test                 # 先接别人已经推送到 test 的提交（同步远端 test）
+git rebase origin/master               # 再把 test 的提交挪到最新 master 后面（对齐 master）
+git stash pop                          # 恢复本地未提交修改
 # 最后提交并推送代码
 
-# 3. 合并到正式分支（只做一次）
+# 3. 合并分支
 git switch master                  # 切回正式分支
 git pull --ff-only                 # 仅允许快进，防止误合并
 git merge --no-ff origin/test      # 输入备注，合并分支到 master

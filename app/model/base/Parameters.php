@@ -186,14 +186,14 @@ class Parameters extends BaseModel
 
 	/**
 	 * 导入ERP参数
-	 * @param $erpParameterId
+	 * @param $erpId
 	 * @return ?self
 	 */
-	public static function importFromErp($erpParameterId): ?self {
-		if(empty($erpParameterId)){
+	public static function importFromErp($erpId): ?self {
+		if(empty($erpId)){
 			return null;
 		}
-		$parameter = SParameters::find($erpParameterId);
+		$parameter = SParameters::find($erpId);
 		if(!$parameter) {
 			throw new BusinessException('ERP参数不存在！');
 		}
@@ -213,6 +213,24 @@ class Parameters extends BaseModel
 	 */
 	public static function clearCache(): void {
 		self::getSelectOptions(null,-1);
+	}
+	
+	/**
+	 * 获取本地参数
+	 *
+	 * @param int         $erpId
+	 * @param string|null $field
+	 * @param bool        $autoCreate
+	 * @return array|string|int|null
+	 */
+	static function getLocalParameters(int $erpId, string $field = null, bool $autoCreate = true
+	): array|string|int|null {
+		$allData = Cache::table(self::TABLE_NAME, [], 'erp_parameter_id'); // 参数映射
+		$localData = $allData[$erpId] ?? [];
+		if(empty($localData) && $autoCreate) {
+			$localData = self::importFromErp($erpId)?->getAttributes();
+		}
+		return is_null($field) ? $localData : ($localData[$field] ?? null);
 	}
 
 }

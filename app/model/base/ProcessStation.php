@@ -3,6 +3,7 @@
 namespace app\model\base;
 
 use support\Db;
+use app\service\Cache;
 
 class ProcessStation extends BaseModel {
 	const TABLE_NAME = 'siyi_process_station';
@@ -49,7 +50,20 @@ class ProcessStation extends BaseModel {
 			}
 			return true;
 		});
-		
+	}
+	
+	
+	/**
+	 * 获取工艺下的工段
+	 *
+	 * @param int $process_id
+	 * @param int $cacheTime
+	 * @return array
+	 */
+	static function getProcessStation(int $process_id, int $cacheTime = 60): array {
+		$sql = "SELECT ps.process_id,s.* FROM " . self::TABLE_NAME . " as  ps left join " . Station::TABLE_NAME . " as s on  s.id = ps.station_id ";
+		$allList = Cache::select($sql, cacheTime: $cacheTime);
+		return array_filter($allList, fn($v) => $v['process_id'] == $process_id && !empty($v['status']));
 	}
 	
 }

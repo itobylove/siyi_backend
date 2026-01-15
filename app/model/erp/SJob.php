@@ -6,6 +6,13 @@ class SJob extends ErpModel {
 	const TABLE_NAME = 'S_Job';
 	const TABLE_TITLE = '生产型号';
 	
+	const FIELD_CONFIG =[
+		'type'=>['title'=>'类型','type'=>'options','options'=>['Sample' => '样板', 'Batch' => '批量', 'Other' => '其它', 'Merger' => '合拼', 'Mgsuit' => '套版', 'Subsuit' => '套版子板']],
+		'status'=>['title'=>'状态','type'=>'options','options'=>['Valid' => '通过', 'Active' => '活动']],
+		'approveStatus'=>['title'=>'状态','type'=>'options','options'=>['Pending' => '制作中', 'Submit' => '已提交', 'Waiting' => '审批中', 'Approved' => '审批通过', 'Rejected' => '拒绝']],
+	];
+	
+	
 	const ATTR_TITLE = [
 		'partName'=>'客户型号',
 		'custMatCode'=>'客户物料编码',
